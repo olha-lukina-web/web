@@ -142,12 +142,6 @@ Prompts.md
 - Mixins & functions (grid, container, rem(), color helpers).
 - 3 breakpoints: 360–390 / 768 / ≥1280, responsive images.
 
-## LAB 4 – JS + API (json-server)
-- axios-based API client, list + filters + search + sort.
-- Pagination (buttons or infinite scroll).
-- Form with validation; localStorage cache.
-- (+) Optional: hash-router; debounce search; optimistic UI for likes.
-
 ---
 
 ## Academic honesty / AI usage
