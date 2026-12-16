@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%
+    const course = courses[0];
+    const courseReviews = reviews.filter(function (r) { return r.courseId === course.id; });
+    const learn = ['Core language features (ES6+)', 'DOM manipulation and events', 'Fetch API and async/await', 'Building a small web app'];
+    const modules = [
+      { title: 'Basics', lessons: 6 },
+      { title: 'Functions and objects', lessons: 8 },
+      { title: 'DOM and events', lessons: 7 },
+      { title: 'Async code and APIs', lessons: 9 }
+    ];
+  %>
+  <%- include('src/partials/head', { title: course.title, description: course.summary }) %>
+</head>
+<body class="page page--course">
+  <%- include('src/partials/header', { current: 'course' }) %>
+
+  <main id="main" class="page__main" tabindex="-1">
+    <%- include('src/partials/breadcrumbs', { trail: [{ label: 'Home', href: 'index.html' }, { label: 'Courses', href: 'courses.html' }, { label: course.title }] }) %>
+
+    <div class="course-layout">
+      <article class="course" itemscope itemtype="https://schema.org/Course">
+        <header class="course__header">
+          <p class="badge"><span itemprop="about"><%= course.category.name %></span></p>
+          <p class="badge badge--accent">Bestseller</p>
+          <h1 class="course__title" itemprop="name"><%= course.title %></h1>
+          <p class="course__meta">
+            <span>by <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name"><%= course.instructor.name %></span></span></span>
+            <span itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+              <span class="star" aria-hidden="true">&#9733;</span>
+              <span class="visually-hidden">Rated</span>
+              <span itemprop="ratingValue"><%= course.rating %></span><span class="visually-hidden"> out of 5 based on </span>
+              (<span itemprop="reviewCount"><%= course.reviewsCount %></span> reviews)
+              <meta itemprop="bestRating" content="5" />
+            </span>
+            <span><meta itemprop="timeRequired" content="PT<%= course.durationHours %>H" /><%= course.durationHours %> h</span>
+            <span itemprop="educationalLevel"><%= course.level %></span>
+            <meta itemprop="inLanguage" content="en" />
+          </p>
+          <span itemprop="provider" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="<%= site.name %>" /></span>
+        </header>
+
+        <figure class="course__media">
+          <%- include('src/partials/picture', {
+            name: 'cover-1', widths: [400, 800], width: 800, height: 450,
+            alt: 'Preview of the course ' + course.title, sizes: '(min-width: 1280px) 640px, 100vw',
+            cls: 'course__picture', lazy: false
+          }) %>
+          <figcaption class="course__caption visually-hidden">Course preview image</figcaption>
+        </figure>
+
+        <section class="course__section" aria-labelledby="about-title">
+          <h2 class="section-title" id="about-title">About this course</h2>
+          <p itemprop="description"><%= course.summary %> Every module ends with a hands-on task, so you practise each concept right away.</p>
+        </section>
+
+        <section class="course__section" aria-labelledby="learn-title">
+          <h2 class="section-title" id="learn-title">What you will learn</h2>
+          <ul class="checklist">
+            <% learn.forEach(function (item) { %>
+            <li class="checklist__item" itemprop="teaches"><%= item %></li>
+            <% }); %>
+          </ul>
+        </section>
+
+        <section class="course__section" aria-labelledby="curriculum-title">
+          <h2 class="section-title" id="curriculum-title">Curriculum</h2>
+          <ol class="curriculum">
+            <% modules.forEach(function (module, index) { %>
+            <li class="curriculum__item">
+              <h3 class="curriculum__title">Module <%= index + 1 %>: <%= module.title %></h3>
+              <p class="curriculum__meta"><%= module.lessons %> lessons</p>
+            </li>
+            <% }); %>
+          </ol>
+        </section>
+
+        <section class="course__section instructor" aria-labelledby="instructor-title">
+          <h2 class="section-title" id="instructor-title">Instructor</h2>
+          <div class="instructor__card">
+            <figure class="instructor__media">
+              <%- include('src/partials/picture', {
+                name: 'instructor', widths: [96, 192], width: 96, height: 96,
+                alt: 'Portrait of ' + course.instructor.name, sizes: '96px',
+                cls: 'instructor__picture', lazy: true
+              }) %>
+            </figure>
+            <div class="instructor__info">
+              <h3 class="instructor__name"><%= course.instructor.name %></h3>
+              <p class="instructor__role"><%= course.instructor.title %></p>
+              <p class="instructor__bio"><%= course.instructor.bio %></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="course__section reviews" aria-labelledby="reviews-title">
+          <h2 class="section-title" id="reviews-title">Reviews</h2>
+          <ul class="reviews__list">
+            <% courseReviews.forEach(function (review) { %>
+            <li class="reviews__item">
+              <article class="review" itemprop="review" itemscope itemtype="https://schema.org/Review">
+                <header class="review__header">
+                  <p class="review__author" itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name"><%= review.author %></span></p>
+                  <p class="review__rating" itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
+                    <span class="star" aria-hidden="true">&#9733;</span> <span class="visually-hidden">Rating:</span>
+                    <span itemprop="ratingValue"><%= review.rating %></span><span class="visually-hidden"> out of 5</span>
+                    <meta itemprop="bestRating" content="5" />
+                  </p>
+                  <p class="review__date"><time datetime="<%= review.date %>" itemprop="datePublished"><%= review.date %></time></p>
+                </header>
+                <blockquote class="review__text" itemprop="reviewBody"><p><%= review.text %></p></blockquote>
+              </article>
+            </li>
+            <% }); %>
+          </ul>
+        </section>
+
+        <div itemprop="offers" itemscope itemtype="https://schema.org/Offer" hidden>
+          <meta itemprop="price" content="<%= course.price %>" />
+          <meta itemprop="priceCurrency" content="USD" />
+          <link itemprop="availability" href="https://schema.org/InStock" />
+        </div>
+      </article>
+
+      <aside class="enroll-card" aria-labelledby="enroll-title">
+        <h2 class="enroll-card__title" id="enroll-title">Enroll in this course</h2>
+        <p class="enroll-card__price"><span class="visually-hidden">Price:</span> <data value="<%= course.price %>">$<%= course.price %></data></p>
+        <p class="enroll-card__note">Lifetime access, certificate, 30-day refund</p>
+        <a class="button button--accent" href="enrollment.html?course=<%= course.id %>">Enroll now</a>
+        <a class="button button--secondary" href="courses.html">Back to all courses</a>
+        <ul class="enroll-card__list">
+          <li><%= course.durationHours %> hours of video</li>
+          <li><%= course.lessons %> coding exercises</li>
+          <li>Final project</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <%- include('src/partials/footer') %>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

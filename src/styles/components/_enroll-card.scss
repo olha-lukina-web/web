@@ -1,0 +1,29 @@
+// components/_enroll-card.scss: sidebar blocks (enroll card + order summary)
+@use "../abstracts" as *;
+
+.enroll-card, .summary {
+  @include surface(md);
+  display: grid;
+  gap: space(4);
+  padding: space(5);
+  align-content: start;
+}
+
+.enroll-card {
+  @include animate(slide, 0.5s, 0.2s);
+  &__title, &__price { @include heading(h2); }
+  &__title { @include heading(h3); }
+  &__note { @include text-style(14, 20); color: cv(muted); }
+  &__list { @include list-reset; display: grid; gap: space(2); @include text-style(14, 20); }
+  .button { width: 100%; }
+}
+
+.summary {
+  &__title { @include heading(h3); }
+  &__media { margin: 0; border-radius: radius(sm); overflow: hidden; }
+  &__course { @include text-style(14, 20, 500); }
+  &__author { @include text-style(14, 20); color: cv(muted); }
+  &__list { display: grid; gap: space(3); margin: 0; }
+  &__row { @include flex-between(space(3)); @include text-style(14, 20); dd { margin: 0; } }
+  &__row--total { padding-top: space(3); border-top: 1px solid cv(border); @include heading(h3); }
+}

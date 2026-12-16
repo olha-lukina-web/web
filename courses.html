@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('src/partials/head', { title: 'All courses', description: 'Browse and filter all Skillforge IT courses.' }) %>
+</head>
+<body class="page page--courses">
+  <%- include('src/partials/header', { current: 'courses' }) %>
+
+  <main id="main" class="page__main" tabindex="-1">
+    <%- include('src/partials/breadcrumbs', { trail: [{ label: 'Home', href: 'index.html' }, { label: 'Courses' }] }) %>
+
+    <header class="page-header">
+      <h1 class="page-header__title">All courses</h1>
+      <p class="page-header__text">Find the right course for your next career step.</p>
+    </header>
+
+    <section class="filters" aria-labelledby="filters-title">
+      <h2 class="filters__title visually-hidden" id="filters-title">Filter courses</h2>
+      <form class="filters__form" action="courses.html" method="get" role="search" aria-label="Search and filter courses">
+        <div class="form__field">
+          <label class="form__label" for="filter-q">Search</label>
+          <input class="form__input" id="filter-q" name="q" type="search" placeholder="Search courses" autocomplete="off" />
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="filter-category">Category</label>
+          <select class="form__select" id="filter-category" name="category">
+            <option value="">All categories</option>
+            <% categories.forEach(function (category) { %>
+            <option value="<%= category.id %>"><%= category.name %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="filter-level">Level</label>
+          <select class="form__select" id="filter-level" name="level">
+            <option value="">Any level</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="filter-sort">Sort by</label>
+          <select class="form__select" id="filter-sort" name="sort">
+            <option value="rating">Rating</option>
+            <option value="price">Price</option>
+            <option value="duration">Duration</option>
+          </select>
+        </div>
+        <div class="filters__actions">
+          <button class="button button--primary" type="submit">Search</button>
+          <button class="button button--secondary" type="reset">Reset</button>
+        </div>
+      </form>
+      <nav class="quick-filters" aria-label="Quick category filters">
+        <ul class="quick-filters__list">
+          <li><a class="chip" href="courses.html" aria-current="page">All</a></li>
+          <% categories.forEach(function (category) { %>
+          <li><a class="chip" href="courses.html?category=<%= category.id %>"><%= category.name %></a></li>
+          <% }); %>
+        </ul>
+      </nav>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <h2 class="section-title" id="results-title">Course list</h2>
+      <p class="results__count" role="status"><%= courses.length %> courses found</p>
+      <ul class="card-list">
+        <% courses.forEach(function (course) { %>
+        <li class="card-list__item"><%- include('src/partials/course-card', { course: course }) %></li>
+        <% }); %>
+      </ul>
+      <nav class="pagination" aria-label="Pagination">
+        <ol class="pagination__list">
+          <li><a class="pagination__link" href="courses.html?page=1" aria-current="page" aria-label="Page 1, current page">1</a></li>
+          <li><a class="pagination__link" href="courses.html?page=2" aria-label="Page 2">2</a></li>
+          <li><a class="pagination__link" href="courses.html?page=3" aria-label="Page 3">3</a></li>
+          <li><a class="pagination__link" href="courses.html?page=2" rel="next">Next</a></li>
+        </ol>
+      </nav>
+    </section>
+
+    <section class="compare" aria-labelledby="compare-title">
+      <h2 class="section-title" id="compare-title">Compare courses</h2>
+      <div class="compare__scroll" tabindex="0" role="group" aria-label="Scrollable course comparison table">
+        <table class="table">
+          <caption class="table__caption">Level, duration, rating and price of every course</caption>
+          <thead>
+            <tr>
+              <th scope="col">Course</th>
+              <th scope="col">Level</th>
+              <th scope="col">Duration</th>
+              <th scope="col">Rating</th>
+              <th scope="col">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% courses.forEach(function (course) { %>
+            <tr>
+              <th scope="row"><a href="course.html?id=<%= course.id %>"><%= course.title %></a></th>
+              <td><%= course.level %></td>
+              <td><%= course.durationHours %> h</td>
+              <td><%= course.rating %></td>
+              <td>$<%= course.price %></td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <%- include('src/partials/footer') %>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

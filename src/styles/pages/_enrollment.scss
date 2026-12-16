@@ -1,0 +1,18 @@
+// pages/_enrollment.scss
+@use "../abstracts" as *;
+
+.enrollment-layout {
+  display: grid;
+  gap: space(6);
+  @include respond(lg) { grid-template-columns: minmax(0, 1fr) 360px; gap: space(7); align-items: start; }
+}
+
+.enrollment-form {
+  @include surface(md);
+  display: grid;
+  gap: space(5);
+  padding: space(5);
+  @include respond(md) { padding: space(6); }
+}
+
+.summary { @include respond(lg) { position: sticky; top: space(5); } }

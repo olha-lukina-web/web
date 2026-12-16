@@ -1,0 +1,43 @@
+// _functions.scss
+@use "sass:map";
+@use "sass:math";
+@use "sass:color";
+@use "variables" as v;
+
+/// px -> rem. Pass unitless pixels: rem(24) => 1.5rem
+@function rem($px, $base: 16) {
+  @return math.div($px, $base) * 1rem;
+}
+
+/// Static design token (compile-time Sass value, for color math)
+@function token($name) {
+  @if not map.has-key(v.$colors, $name) {
+    @error "Unknown color token `#{$name}`.";
+  }
+  @return map.get(v.$colors, $name);
+}
+
+/// Runtime theme color (CSS custom property emitted by themes/)
+@function cv($name) {
+  @return var(--color-#{$name});
+}
+
+/// color-mix helper: weight is the share of $a in the result
+@function mix-color($a, $b, $weight: 50%) {
+  @return color.mix($a, $b, $weight);
+}
+@function tint($c, $amount) { @return mix-color(#fff, $c, $amount); }
+@function shade($c, $amount) { @return mix-color(#000, $c, $amount); }
+
+/// Readable text color for a background
+@function contrast-color($bg, $dark: #0f172a, $light: #ffffff) {
+  @if color.channel($bg, "lightness", $space: hsl) > 60% {
+    @return $dark;
+  }
+  @return $light;
+}
+
+@function space($key) { @return map.get(v.$spacing, $key); }
+@function bp($name) { @return map.get(v.$breakpoints, $name); }
+@function radius($name) { @return map.get(v.$radii, $name); }
+@function z($layer) { @return map.get(v.$z-layers, $layer); }

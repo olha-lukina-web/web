@@ -1,0 +1,88 @@
+// pages/_home.scss
+@use "../abstracts" as *;
+
+.hero {
+  @include row(space(5));
+  align-items: center;
+  @include respond(lg) { @include row-gutter(space(8)); }
+
+  &__content { @include col(4, 4); display: grid; gap: space(4); justify-items: start; @include respond(lg) { @include col(6, 12); } @include animate(appear, 0.6s); }
+  &__media { @include col(4, 4); margin: 0; @include respond(lg) { @include col(6, 12); } @include animate(fade, 0.8s, 0.2s); }
+  &__picture, &__picture-img { width: 100%; }
+  &__picture-img { border-radius: radius(lg); }
+
+  &__tag {
+    padding: space(1) space(3);
+    background: token(accent-soft);
+    color: shade(token(accent-hover), 30%);
+    border-radius: radius(pill);
+    @include text-style(12, 16, 500);
+  }
+  &__title { @include heading(h1); }
+  &__text { color: cv(muted); }
+  &__actions { @include flex(column, flex-start, stretch, space(3)); width: 100%; @include respond(md) { flex-direction: row; width: auto; } }
+}
+
+.stats {
+  &__list { @include list-reset; @include grid(1, space(4)); @include respond(md) { @include grid(3, space(4)); } }
+  &__item { @include surface(md); padding: space(5); }
+  &__value { @include heading(h2); color: cv(primary); }
+  &__label { color: cv(muted); }
+}
+
+.categories {
+  display: grid;
+  gap: space(5);
+  &__list { @include list-reset; @include grid(2, space(4)); @include respond(lg) { @include grid(4, space(4)); } }
+}
+
+.category-tile {
+  @include surface(md);
+  display: grid;
+  gap: space(2);
+  height: 100%;
+  padding: space(5);
+  color: cv(text);
+  text-decoration: none;
+  @include transition(border-color, box-shadow);
+
+  &::before { content: ""; width: 40px; height: 40px; border-radius: 50%; background: cv(soft); }
+  .categories__item:nth-child(even) &::before { background: token(accent-soft); }
+  &:hover { border-color: cv(primary); box-shadow: 0 4px 16px rgb(15 23 42 / 8%); color: cv(text); }
+
+  &__name { @include heading(h3); }
+  &__count { @include text-style(14, 20); color: cv(muted); }
+}
+
+.popular {
+  display: grid;
+  gap: space(5);
+  &__header { @include flex-between(space(4)); flex-wrap: wrap; }
+}
+
+.cta {
+  display: grid;
+  justify-items: start;
+  gap: space(4);
+  padding: space(5);
+  background: cv(primary);
+  color: #fff;
+  border-radius: radius(lg);
+  @include respond(md) { padding: space(7); }
+  @include animate(appear, 0.5s);
+
+  &__title { @include heading(h2); }
+  &__text { color: cv(soft); }
+}
+
+.newsletter {
+  @include surface(md);
+  display: grid;
+  gap: space(4);
+  padding: space(5);
+  @include respond(lg) { @include flex-between(space(6)); padding: space(6) space(7); }
+
+  &__title { @include heading(h3); }
+  &__form { display: grid; gap: space(3); @include respond(md) { grid-template-columns: 1fr auto; align-items: end; } @include respond(lg) { min-width: 520px; } }
+  &__form .form__label { grid-column: 1 / -1; }
+}

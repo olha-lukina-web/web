@@ -1,0 +1,27 @@
+// base/_reset.scss
+@use "../abstracts" as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; @media (prefers-reduced-motion: reduce) { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: cv(bg);
+  color: cv(text);
+  @include text-style(16, 24);
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; }
+ul, ol { padding: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+
+img, picture { display: block; max-width: 100%; height: auto; }
+
+a { color: cv(primary); text-underline-offset: 3px; }
+a:hover { color: cv(primary-hover); }
+
+:focus-visible { @include focus-ring; }
+
+main:focus { outline: none; }

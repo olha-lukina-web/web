@@ -1,0 +1,12 @@
+// themes/_dark.scss: optional dark theme, activated with <html data-theme="dark">
+@use "../abstracts" as *;
+
+[data-theme="dark"] {
+  --color-bg: #{shade(token(text), 25%)};
+  --color-surface: #{token(text)};
+  --color-text: #{token(bg)};
+  --color-muted: #{tint(token(muted), 55%)};
+  --color-border: #{tint(token(muted), 15%)};
+  --color-soft: #{mix-color(token(primary), token(text), 25%)};
+  --color-field-border: #{tint(token(muted), 45%)};
+}

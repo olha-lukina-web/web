@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__brand"><%= site.name %></p>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <ul class="site-footer__list">
+        <li><a class="site-footer__link" href="index.html">Home</a></li>
+        <li><a class="site-footer__link" href="courses.html">Courses</a></li>
+        <li><a class="site-footer__link" href="course.html">Course details</a></li>
+        <li><a class="site-footer__link" href="enrollment.html">Enrollment</a></li>
+      </ul>
+    </nav>
+    <address class="site-footer__contact">
+      <a class="site-footer__link" href="mailto:<%= site.email %>"><%= site.email %></a>
+    </address>
+    <p class="site-footer__copy"><small>&copy; <%= site.year %> <%= site.name %>. All rights reserved.</small></p>
+  </div>
+</footer>

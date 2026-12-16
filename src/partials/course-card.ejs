@@ -1,0 +1,25 @@
+<article class="course-card">
+  <figure class="course-card__media">
+    <%- include('picture', {
+      name: 'cover-' + course.id, widths: [400, 800], width: 400, height: 225,
+      alt: 'Cover of the course ' + course.title,
+      sizes: '(min-width: 1280px) 357px, (min-width: 768px) 33vw, 100vw',
+      cls: 'course-card__picture', lazy: true
+    }) %>
+  </figure>
+  <div class="course-card__body">
+    <p class="course-card__category"><%= course.category.name %></p>
+    <h3 class="course-card__title">
+      <a class="course-card__link" href="course.html?id=<%= course.id %>"><%= course.title %></a>
+    </h3>
+    <p class="course-card__author">by <%= course.instructor.name %></p>
+    <p class="course-card__meta">
+      <span class="course-card__rating"><span class="star" aria-hidden="true">&#9733;</span> <span class="visually-hidden">Rating:</span> <%= course.rating %><span class="visually-hidden"> out of 5</span></span>
+      <span class="course-card__duration"><span class="visually-hidden">Duration:</span> <%= course.durationHours %> h</span>
+    </p>
+    <div class="course-card__footer">
+      <p class="course-card__price"><span class="visually-hidden">Price:</span> <data value="<%= course.price %>">$<%= course.price %></data></p>
+      <a class="button button--secondary" href="course.html?id=<%= course.id %>" aria-label="View course: <%= course.title %>">View course</a>
+    </div>
+  </div>
+</article>

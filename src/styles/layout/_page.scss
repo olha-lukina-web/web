@@ -1,0 +1,26 @@
+// layout/_page.scss: page skeleton shared by all pages
+@use "../abstracts" as *;
+
+.page__main {
+  @include container;
+  display: grid;
+  gap: space(7);
+  padding-block: space(6);
+  @include respond(lg) { gap: space(8); padding-block: space(7); }
+}
+
+.section-title { @include heading(h2); }
+
+.page-header {
+  display: grid;
+  gap: space(2);
+  &__text { color: cv(muted); }
+}
+
+.breadcrumbs {
+  @include text-style(14, 20);
+  color: cv(muted);
+  &__list { @include list-reset; @include flex(row, flex-start, center, space(2)); flex-wrap: wrap; }
+  &__item + &__item::before { content: "/"; margin-right: space(2); }
+  &__link { color: cv(muted); &:hover { color: cv(primary); } }
+}

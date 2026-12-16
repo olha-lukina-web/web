@@ -1,0 +1,24 @@
+// components/_pagination.scss
+@use "../abstracts" as *;
+
+.pagination {
+  &__list { @include list-reset; @include flex(row, center, center, space(2)); flex-wrap: wrap; }
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: space(3);
+    border: 1px solid cv(border);
+    border-radius: radius(sm);
+    background: cv(surface);
+    color: cv(text);
+    text-decoration: none;
+    @include text-style(14, 20, 500);
+    @include transition(background-color, color, border-color);
+
+    &:hover { border-color: cv(primary); color: cv(primary); }
+    &[aria-current="page"] { background: cv(primary); border-color: cv(primary); color: #fff; }
+  }
+}

@@ -1,0 +1,47 @@
+// _variables.scss: design tokens taken from the Figma design system (LR1)
+@use "sass:map";
+
+// Colors (Figma Styles "Color/*")
+$colors: (
+  bg: #f8fafc,
+  surface: #ffffff,
+  text: #0f172a,
+  muted: #475569,
+  primary: #4f46e5,
+  primary-hover: #4338ca,
+  accent: #f59e0b,
+  accent-hover: #d97706,
+  soft: #e0e7ff,
+  accent-soft: #fef3c7,
+  border: #e2e8f0,
+  field-border: #64748b,
+  error: #b91c1c,
+  disabled: #cbd5e1
+) !default;
+
+// Breakpoints: base = mobile 360-390px, md = tablet, lg = desktop
+$breakpoints: (md: 768px, lg: 1280px) !default;
+
+// Spacing scale (4px base)
+$spacing: (0: 0, 1: 4px, 2: 8px, 3: 12px, 4: 16px, 5: 24px, 6: 32px, 7: 48px, 8: 64px, 9: 80px) !default;
+
+// Typography: [mobile size, mobile line-height, desktop size, desktop line-height]
+$font-heading: "Poppins", system-ui, sans-serif !default;
+$font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !default;
+$type-scale: (
+  h1: (32, 40, 48, 56),
+  h2: (24, 32, 32, 40),
+  h3: (20, 28, 20, 28)
+) !default;
+
+// Grid (Figma: 12 columns desktop, 4 columns mobile)
+$container-max: 1280px !default;
+$columns-mobile: 4 !default;
+$columns-desktop: 12 !default;
+$gutters: (base: 16px, lg: 24px) !default;
+$page-padding: (base: 16px, md: 32px, lg: 80px) !default;
+
+// Misc
+$radii: (sm: 8px, md: 12px, lg: 16px, pill: 999px) !default;
+$z-layers: (base: 1, sticky: 10, header: 20, overlay: 100) !default;
+$transition: 0.2s ease !default;

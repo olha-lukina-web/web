@@ -1,0 +1,54 @@
+// components/_card.scss: course card
+@use "../abstracts" as *;
+
+.card-list {
+  @include list-reset;
+  @include row;
+  @include respond(lg) { @include row-gutter(24px); }
+
+  &__item {
+    @include col(4, 4);
+    display: flex;
+    @include respond(md) { @include col(6, 12); }
+    @include respond(lg) { @include col(4, 12); }
+    @include animate(appear, 0.5s, 0.05s);
+    &:nth-child(2) { animation-delay: 0.15s; }
+    &:nth-child(3) { animation-delay: 0.25s; }
+    &:nth-child(n + 4) { animation-delay: 0.3s; }
+  }
+}
+
+.course-card {
+  @include surface(md);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  @include transition(border-color, box-shadow, transform);
+
+  &:hover, &:focus-within {
+    border-color: cv(primary);
+    box-shadow: 0 8px 24px rgb(15 23 42 / 12%);
+    transform: translateY(-2px);
+  }
+
+  &__media { margin: 0; background: cv(soft); }
+  &__picture, &__picture-img { display: block; width: 100%; }
+  &__body { display: flex; flex: 1; flex-direction: column; gap: space(2); padding: space(5); }
+  &__category {
+    align-self: flex-start;
+    padding: space(1) 10px;
+    background: cv(soft);
+    color: cv(primary);
+    border-radius: radius(pill);
+    @include text-style(12, 16, 500);
+  }
+  &__title { @include heading(h3); }
+  &__link { color: cv(text); text-decoration: none; &:hover { color: cv(primary); } }
+  &__author { @include text-style(14, 20); color: cv(muted); }
+  &__meta { @include flex(row, flex-start, center, space(3)); @include text-style(14, 20); color: cv(muted); }
+  &__footer { @include flex-between(space(3)); margin-top: auto; padding-top: space(2); }
+  &__price { @include heading(h3); }
+}
+
+.star { color: cv(accent); }
