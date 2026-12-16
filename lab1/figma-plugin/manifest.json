@@ -1,9 +1,0 @@
-{
-  "name": "LR1 Skillforge Builder",
-  "id": "1234567890123456789",
-  "api": "1.0.0",
-  "main": "code.js",
-  "editorType": ["figma"],
-  "capabilities": [],
-  "enableProposedApi": false
-}

@@ -1,18 +1,29 @@
-# LR1: Figma design, Web and Mobile (Skillforge, Online IT Courses Catalog)
+# Лаба 1. Дизайн у Figma
 
-**Figma file (view):** https://www.figma.com/design/MRnw2Grz9ultmNM8bq6dFI/Untitled
-(Pages: `Design System`, `Desktop 1280`, `Mobile 360`.)
+Тема: каталог онлайн IT-курсів «Skillforge».
 
-## Design system
-- **Colors (Figma Styles + Variables):** background `#F8FAFC`, text `#0F172A`, primary `#4F46E5` (hover `#4338CA`), accent `#F59E0B`, plus neutrals: surface, border, soft, error.
-- **Typography (Text styles):** headings Poppins SemiBold (H1 48/56, mobile 32/40; H2 32/40; H3 20/28), body Inter 16/24, small 14/20.
-- **Components with variants:** Button (Primary / Secondary / Accent x Normal / Hover / Disabled), Input (Normal / Focus / Error), Course card (Default / Hover).
-- **Grid:** desktop 12 columns (margin 80, gutter 24), mobile 4 columns (margin 16, gutter 16).
+**Макет у Figma:** https://www.figma.com/design/MRnw2Grz9ultmNM8bq6dFI/Untitled
 
-## Pages (desktop 1280 and mobile 360)
-Home, Courses, Course details, Enrollment.
+У файлі три сторінки: `Design System`, `Desktop 1280` і `Mobile 360`.
 
-## How the file was built
-`figma-plugin/` contains the Figma plugin that generated styles, variables, components and all 8 layouts
-(Plugins > Development > Import plugin from manifest > `figma-plugin/manifest.json`).
-Requires Figma Desktop. See `figma-plugin/README.md`.
+## Що зроблено
+
+- **Кольори:** фон `#F8FAFC`, текст `#0F172A`, основний `#4F46E5`, акцент `#F59E0B`. Ще є сірі для рамок і червоний для помилок.
+- **Шрифти:** заголовки Poppins, основний текст Inter (16/24).
+- **Компоненти:** кнопка (звичайна, hover, неактивна), поле вводу, картка курсу.
+- **Сітка:** на desktop 12 колонок, на mobile 4 колонки.
+- **Сторінки:** Home, Courses, Course details, Enrollment. Кожна у двох варіантах, desktop і mobile.
+
+## Скріншоти
+
+Дизайн-система:
+
+![Дизайн-система](screenshots/design-system.png)
+
+Desktop (1280):
+
+![Desktop](screenshots/desktop.png)
+
+Mobile (360):
+
+![Mobile](screenshots/mobile.png)
