@@ -1,0 +1,11 @@
+<%
+  /* Params: name, widths[], width, height, alt, sizes, cls, lazy */
+  const toSet = function (ext) {
+    return widths.map(function (w) { return './src/assets/images/' + name + '-' + w + '.' + ext + ' ' + w + 'w'; }).join(', ');
+  };
+  const largest = widths[widths.length - 1];
+%>
+<picture class="<%= cls %>">
+  <source type="image/webp" srcset="<%= toSet('webp') %>" sizes="<%= sizes %>" />
+  <img class="<%= cls %>-img" src="./src/assets/images/<%= name %>-<%= largest %>.jpg" srcset="<%= toSet('jpg') %>" sizes="<%= sizes %>" width="<%= width %>" height="<%= height %>" alt="<%= alt %>"<% if (lazy) { %> loading="lazy"<% } %> decoding="async" />
+</picture>
