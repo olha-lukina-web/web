@@ -1,0 +1,109 @@
+// _mixins.scss
+@use "sass:map";
+@use "sass:list";
+@use "sass:math";
+@use "variables" as v;
+@use "functions" as f;
+
+// ---- Responsive -----------------------------------------------------------
+@mixin respond($name) {
+  @media (min-width: f.bp($name)) { @content; }
+}
+@mixin respond-down($name) {
+  @media (max-width: f.bp($name) - 0.02px) { @content; }
+}
+
+// ---- Layout ---------------------------------------------------------------
+@mixin container($max: v.$container-max) {
+  width: 100%;
+  max-width: $max;
+  margin-inline: auto;
+  padding-inline: map.get(v.$page-padding, base);
+  @include respond(md) { padding-inline: map.get(v.$page-padding, md); }
+  @include respond(lg) { padding-inline: map.get(v.$page-padding, lg); }
+}
+
+@mixin flex($direction: row, $justify: flex-start, $align: stretch, $gap: 0) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+@mixin flex-center($gap: 0) { @include flex(row, center, center, $gap); }
+@mixin flex-between($gap: 0) { @include flex(row, space-between, center, $gap); }
+
+@mixin grid($columns: 1, $gap: 16px) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  gap: $gap;
+}
+
+// ---- Custom grid system: container / row / col with gutters (bonus) --------
+@mixin row($gutter: map.get(v.$gutters, base)) {
+  --gutter: #{$gutter};
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter);
+}
+@mixin row-gutter($gutter) { --gutter: #{$gutter}; }
+@mixin col($span, $columns: v.$columns-desktop) {
+  flex: 0 0 auto;
+  width: calc((100% - #{$columns - 1} * var(--gutter)) / #{$columns} * #{$span} + #{$span - 1} * var(--gutter));
+}
+
+// ---- Typography -----------------------------------------------------------
+@mixin text-style($size, $line, $weight: 400, $family: v.$font-body) {
+  font-family: $family;
+  font-size: f.rem($size);
+  line-height: math.div($line, $size);
+  font-weight: $weight;
+}
+@mixin heading($level) {
+  $s: map.get(v.$type-scale, $level);
+  @include text-style(list.nth($s, 1), list.nth($s, 2), 600, v.$font-heading);
+  @include respond(lg) { @include text-style(list.nth($s, 3), list.nth($s, 4), 600, v.$font-heading); }
+}
+
+// ---- Accessibility --------------------------------------------------------
+@mixin focus-ring($offset: 2px) {
+  outline: 3px solid f.cv(primary);
+  outline-offset: $offset;
+}
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ---- Components helpers ---------------------------------------------------
+@mixin surface($radius: md) {
+  background: f.cv(surface);
+  border: 1px solid f.cv(border);
+  border-radius: f.radius($radius);
+}
+@mixin button-variant($bg, $color, $border: $bg, $hover-bg: $bg, $hover-color: $color) {
+  background: $bg;
+  color: $color;
+  border-color: $border;
+  &:hover { background: $hover-bg; color: $hover-color; }
+}
+@mixin list-reset { list-style: none; margin: 0; padding: 0; }
+
+// ---- Animation ------------------------------------------------------------
+@mixin animate($name, $duration: 0.5s, $delay: 0s) {
+  animation: $name $duration ease-out $delay both;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@mixin transition($props...) {
+  transition-property: $props;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}

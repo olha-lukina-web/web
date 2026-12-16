@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('src/partials/head', { title: 'Enrollment', description: 'Enroll in a Skillforge course. This is a demo: no real payment is processed.' }) %>
+</head>
+<body class="page page--enrollment" data-page="enrollment">
+  <%- include('src/partials/header', { current: 'enrollment' }) %>
+
+  <main id="main" class="page__main" tabindex="-1">
+    <%- include('src/partials/breadcrumbs', { trail: [{ label: 'Home', href: 'index.html' }, { label: 'Courses', href: 'courses.html#/list' }, { label: 'Enrollment' }] }) %>
+
+    <header class="page-header">
+      <h1 class="page-header__title">Enrollment</h1>
+      <p class="page-header__text">Fill in your details to reserve a seat. Fields marked with an asterisk are required.</p>
+    </header>
+
+    <div class="enrollment-layout">
+      <form class="form enrollment-form" id="enrollment-form" novalidate aria-labelledby="form-title">
+        <h2 class="form__title" id="form-title">Your details</h2>
+
+        <fieldset class="form__group">
+          <legend class="form__legend">Personal information</legend>
+          <div class="form__field">
+            <label class="form__label" for="full-name">Full name <span aria-hidden="true">*</span></label>
+            <input class="form__input" id="full-name" name="fullName" type="text" autocomplete="name" placeholder="e.g. Olha Petrenko"
+              required minlength="2" maxlength="60" pattern="[A-Za-zА-Яа-яІіЇїЄєҐґ' \-]+" data-label="Full name"
+              data-pattern-message="Use letters, spaces, hyphens and apostrophes only." aria-describedby="full-name-error" />
+            <p class="form__error" id="full-name-error" aria-live="polite"></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="email">Email <span aria-hidden="true">*</span></label>
+            <input class="form__input" id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"
+              required maxlength="80" data-label="Email" aria-describedby="email-hint email-error" />
+            <p class="form__hint" id="email-hint">We will send the course access link to this address.</p>
+            <p class="form__error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="age">Age <span aria-hidden="true">*</span></label>
+            <input class="form__input" id="age" name="age" type="number" inputmode="numeric" placeholder="e.g. 24"
+              required min="16" max="99" data-label="Age" aria-describedby="age-hint age-error" />
+            <p class="form__hint" id="age-hint">You must be at least 16 years old.</p>
+            <p class="form__error" id="age-error" aria-live="polite"></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="country">Country <span aria-hidden="true">*</span></label>
+            <select class="form__select" id="country" name="country" autocomplete="country-name" required data-label="Country" aria-describedby="country-error">
+              <option value="">Select your country</option>
+              <option value="UA">Ukraine</option>
+              <option value="PL">Poland</option>
+              <option value="DE">Germany</option>
+              <option value="US">United States</option>
+            </select>
+            <p class="form__error" id="country-error" aria-live="polite"></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="phone">Phone (optional)</label>
+            <input class="form__input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+380 50 000 0000"
+              pattern="\+?[0-9 \(\)\-]{7,20}" data-label="Phone" data-pattern-message="Use 7 to 20 digits; spaces, brackets, hyphens and a leading + are allowed."
+              aria-describedby="phone-error" />
+            <p class="form__error" id="phone-error" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__group">
+          <legend class="form__legend">Course and plan</legend>
+          <div class="form__field">
+            <label class="form__label" for="course">Course <span aria-hidden="true">*</span></label>
+            <select class="form__select" id="course" name="course" required data-label="Course" aria-describedby="course-error">
+              <option value="">Loading courses…</option>
+            </select>
+            <p class="form__error" id="course-error" aria-live="polite"></p>
+          </div>
+          <div class="form__field form__field--inline" role="radiogroup" aria-label="Plan">
+            <input class="form__radio" id="plan-self" name="plan" type="radio" value="self-paced" checked />
+            <label class="form__label" for="plan-self">Self-paced</label>
+            <input class="form__radio" id="plan-mentor" name="plan" type="radio" value="mentor-led" />
+            <label class="form__label" for="plan-mentor">Mentor-led</label>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="message">Your goals (optional)</label>
+            <textarea class="form__input form__textarea" id="message" name="message" rows="3" maxlength="200"
+              placeholder="What do you want to achieve with this course?" data-label="Goals" aria-describedby="message-count"></textarea>
+            <p class="form__hint" id="message-count">0 / 200</p>
+          </div>
+        </fieldset>
+
+        <div class="form__field">
+          <div class="form__field form__field--inline">
+            <input class="form__checkbox" id="terms" name="terms" type="checkbox" required data-label="Terms" aria-describedby="terms-error" />
+            <label class="form__label" for="terms">I agree to the <a href="index.html">Terms</a> and the <a href="index.html">Privacy Policy</a> <span aria-hidden="true">*</span></label>
+          </div>
+          <p class="form__error" id="terms-error" aria-live="polite"></p>
+        </div>
+
+        <p class="form__hint">This is a demo: no real payment is processed.</p>
+        <p class="form__status" id="form-status" role="status"></p>
+
+        <div class="form__actions">
+          <button class="button button--primary" type="submit">Confirm enrollment</button>
+          <a class="button button--secondary" href="courses.html#/list">Cancel</a>
+        </div>
+      </form>
+
+      <aside class="summary" aria-labelledby="summary-title">
+        <h2 class="summary__title" id="summary-title">Order summary</h2>
+        <div id="summary-slot"></div>
+      </aside>
+    </div>
+  </main>
+
+  <%- include('src/partials/footer') %>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

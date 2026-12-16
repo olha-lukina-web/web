@@ -24,12 +24,16 @@ jobs:
       - name: Build and verify lab3
         working-directory: lab3
         run: npm install && npm run verify
+      - name: Build and verify lab4
+        working-directory: lab4
+        run: npm install && npm run verify
       - name: Assemble site
         run: |
           mkdir -p site
           cp -r lab2/dist site/lab2
           cp -r lab3/dist site/lab3
-          printf '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Skillforge labs</title></head><body><h1>Skillforge labs</h1><ul><li><a href="lab2/index.html">LR2: HTML and semantics</a></li><li><a href="lab3/index.html">LR3: SCSS and responsive layout</a></li></ul></body></html>' > site/index.html
+          cp -r lab4/dist site/lab4
+          printf '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Skillforge labs</title></head><body><h1>Skillforge labs</h1><ul><li><a href="lab2/index.html">LR2: HTML and semantics</a></li><li><a href="lab3/index.html">LR3: SCSS and responsive layout</a></li><li><a href="lab4/index.html">LR4: JS and API (demo mode)</a></li></ul></body></html>' > site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -1,0 +1,11 @@
+// base/_typography.scss
+@use "../abstracts" as *;
+
+h1 { @include heading(h1); }
+h2 { @include heading(h2); }
+h3 { @include heading(h3); }
+
+small { @include text-style(14, 20); }
+data { font-variant-numeric: tabular-nums; }
+address { font-style: normal; }
+blockquote { margin: 0; }

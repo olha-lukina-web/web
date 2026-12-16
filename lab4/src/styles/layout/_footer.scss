@@ -1,0 +1,22 @@
+// layout/_footer.scss
+@use "../abstracts" as *;
+
+.site-footer {
+  margin-top: space(8);
+  background: token(text);
+  color: tint(token(border), 70%);
+
+  &__inner {
+    @include container;
+    @include flex(column, flex-start, flex-start, space(4));
+    padding-block: space(6);
+    @include respond(md) { @include flex(row, space-between, center, space(5)); flex-wrap: wrap; }
+  }
+  &__brand { @include text-style(20, 28, 600, $font-heading); color: #fff; }
+  &__list { @include list-reset; @include flex(row, flex-start, center, space(4)); flex-wrap: wrap; }
+  &__link {
+    color: tint(token(soft), 75%);
+    &:hover { color: #fff; }
+  }
+  &__copy { color: tint(token(border), 35%); }
+}

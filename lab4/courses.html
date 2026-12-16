@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('src/partials/head', { title: 'All courses', description: 'Browse, search and filter all Skillforge IT courses.' }) %>
+</head>
+<body class="page page--courses" data-page="courses">
+  <%- include('src/partials/header', { current: 'courses' }) %>
+
+  <main id="main" class="page__main" tabindex="-1">
+    <div id="app">
+      <noscript><p class="state state--error">Course list needs JavaScript. Please enable it in your browser.</p></noscript>
+    </div>
+  </main>
+
+  <%- include('src/partials/footer') %>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

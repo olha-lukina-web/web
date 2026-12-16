@@ -1,0 +1,46 @@
+// components/_form.scss
+@use "../abstracts" as *;
+
+.form {
+  &__title { @include heading(h3); }
+  &__group { display: grid; gap: space(4); }
+  &__legend { @include heading(h3); margin-bottom: space(4); padding: 0; }
+
+  &__field {
+    display: grid;
+    gap: 6px;
+    &--inline { display: flex; flex-wrap: wrap; align-items: center; gap: space(2) space(3); }
+  }
+  &__label { @include text-style(14, 20, 500); }
+
+  &__input, &__select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 space(4);
+    background: cv(surface);
+    color: cv(text);
+    border: 1px solid cv(field-border);
+    border-radius: radius(sm);
+    @include text-style(16, 24);
+    @include transition(border-color, box-shadow);
+
+    &::placeholder { color: cv(field-border); }
+    &:focus { border-color: cv(primary); box-shadow: 0 0 0 3px token(soft); outline: none; }
+    &:user-invalid { border-color: cv(error); }
+  }
+
+  &__radio, &__checkbox { width: 20px; height: 20px; accent-color: cv(primary); }
+  &__hint { @include text-style(14, 20); color: cv(muted); }
+  &__actions { @include flex(column, flex-start, stretch, space(3)); @include respond(md) { flex-direction: row; } }
+}
+
+// ---- validation, textarea, status (LR4) ----
+.form {
+  &__textarea { min-height: 96px; padding-block: space(3); resize: vertical; }
+  &__error { min-height: 0; color: cv(error); @include text-style(14, 20, 500); &:empty { display: none; } }
+  &__status { @include text-style(14, 20, 500); &:empty { display: none; } &--error { color: cv(error); } }
+
+  &__input[aria-invalid="true"],
+  &__select[aria-invalid="true"] { border-color: cv(error); box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.15); }
+  &__checkbox[aria-invalid="true"] { outline: 2px solid cv(error); outline-offset: 2px; }
+}

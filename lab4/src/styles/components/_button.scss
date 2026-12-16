@@ -1,0 +1,31 @@
+// components/_button.scss
+@use "../abstracts" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: space(3) space(5);
+  border: 1px solid transparent;
+  border-radius: radius(sm);
+  @include text-style(16, 24, 600);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  @include transition(background-color, color, border-color, transform);
+
+  &:active { transform: translateY(1px); }
+  &:disabled, &[aria-disabled="true"] {
+    background: cv(disabled);
+    color: cv(muted);
+    border-color: cv(disabled);
+    pointer-events: none;
+  }
+
+  &--primary { @include button-variant(cv(primary), #fff, cv(primary), cv(primary-hover), #fff); }
+  &--secondary { @include button-variant(cv(surface), cv(primary), cv(primary), cv(soft), cv(primary)); }
+  &--accent { @include button-variant(cv(accent), token(text), cv(accent), cv(accent-hover), token(text)); }
+
+  // Full width on mobile, natural width from tablet
+  &--fluid { width: 100%; @include respond(md) { width: auto; } }
+}

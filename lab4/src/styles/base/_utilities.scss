@@ -1,0 +1,46 @@
+// base/_utilities.scss: spacing + visibility utilities
+@use "sass:map";
+@use "../abstracts" as *;
+
+// ---- Spacing: .u-m-4, .u-mt-2, .u-mx-3, .u-p-5, .u-py-6 ... -----------------
+$sides: (t: top, r: right, b: bottom, l: left);
+
+@each $key, $value in $spacing {
+  .u-m-#{$key} { margin: $value !important; }
+  .u-p-#{$key} { padding: $value !important; }
+  .u-mx-#{$key} { margin-inline: $value !important; }
+  .u-my-#{$key} { margin-block: $value !important; }
+  .u-px-#{$key} { padding-inline: $value !important; }
+  .u-py-#{$key} { padding-block: $value !important; }
+  @each $short, $side in $sides {
+    .u-m#{$short}-#{$key} { margin-#{$side}: $value !important; }
+    .u-p#{$short}-#{$key} { padding-#{$side}: $value !important; }
+  }
+}
+
+// ---- Visibility -------------------------------------------------------------
+.visually-hidden, .u-sr-only { @include visually-hidden; }
+.u-hidden { display: none !important; }
+.u-invisible { visibility: hidden !important; }
+
+@each $name, $width in $breakpoints {
+  .u-hidden-#{$name}-up { @include respond($name) { display: none !important; } }
+  .u-hidden-below-#{$name} { @include respond-down($name) { display: none !important; } }
+}
+
+// ---- Text -------------------------------------------------------------------
+.u-text-center { text-align: center !important; }
+.u-text-muted { color: cv(muted) !important; }
+
+// ---- Accessibility: skip link -----------------------------------------------
+.skip-link {
+  position: absolute;
+  left: space(2);
+  top: -64px;
+  z-index: z(overlay);
+  padding: space(2) space(4);
+  background: cv(primary);
+  color: #fff;
+  border-radius: radius(sm);
+  &:focus { top: space(2); color: #fff; }
+}

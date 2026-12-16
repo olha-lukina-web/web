@@ -1,0 +1,45 @@
+// layout/_header.scss
+@use "../abstracts" as *;
+
+.site-header {
+  position: relative;
+  z-index: z(header);
+  background: cv(surface);
+  border-bottom: 1px solid cv(border);
+
+  &__inner {
+    @include container;
+    @include flex(row, space-between, center, space(3));
+    flex-wrap: wrap;
+    padding-block: space(4);
+  }
+
+  &__logo {
+    @include text-style(20, 28, 600, $font-heading);
+    color: cv(primary);
+    text-decoration: none;
+  }
+
+}
+
+.site-nav {
+  order: 3;
+  width: 100%;
+  overflow-x: auto;
+  @include respond(md) { order: 0; width: auto; overflow: visible; }
+
+  &__list { @include list-reset; @include flex(row, flex-start, center, space(5)); }
+  &__link {
+    display: block;
+    padding-block: space(1);
+    @include text-style(14, 20, 500);
+    color: cv(text);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    @include transition(color, border-color);
+
+    &:hover { color: cv(primary); }
+    &[aria-current="page"] { color: cv(primary); border-bottom-color: cv(accent); }
+  }
+}

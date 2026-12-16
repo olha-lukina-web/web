@@ -1,0 +1,6 @@
+// vendors: tiny normalize (3rd-party style fixes kept apart from our own code)
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; margin: 0; }
+button, [type="submit"], [type="reset"] { -webkit-appearance: button; appearance: button; cursor: pointer; }
+[hidden] { display: none !important; }
+abbr[title] { text-decoration: underline dotted; }

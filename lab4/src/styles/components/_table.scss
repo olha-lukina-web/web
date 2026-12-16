@@ -1,0 +1,15 @@
+// components/_table.scss
+@use "../abstracts" as *;
+
+.table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  background: cv(surface);
+
+  &__caption { padding-bottom: space(3); text-align: left; color: cv(muted); @include text-style(14, 20); }
+  th, td { padding: space(3) space(4); text-align: left; border-bottom: 1px solid cv(border); }
+  thead th { background: cv(soft); @include text-style(14, 20, 600); }
+  tbody tr:nth-child(even) { background: cv(bg); }
+  tbody tr:hover { background: tint(token(soft), 60%); }
+}

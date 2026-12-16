@@ -1,0 +1,31 @@
+// pages/_courses.scss
+@use "../abstracts" as *;
+
+.filters {
+  display: grid;
+  gap: space(4);
+
+  &__form {
+    @include surface(md);
+    display: grid;
+    gap: space(4);
+    padding: space(5);
+    @include respond(md) { @include grid(2, space(4)); }
+    @include respond(lg) { grid-template-columns: 2fr 1fr 1fr 1fr auto; align-items: end; }
+  }
+  &__actions { @include flex(row, flex-start, center, space(3)); @include respond(md) { grid-column: 1 / -1; } @include respond(lg) { grid-column: auto; } }
+}
+
+.quick-filters__list { @include list-reset; @include flex(row, flex-start, center, space(2)); flex-wrap: wrap; }
+
+.results {
+  display: grid;
+  gap: space(5);
+  &__count { color: cv(muted); }
+}
+
+.compare {
+  display: grid;
+  gap: space(4);
+  &__scroll { overflow-x: auto; border: 1px solid cv(border); border-radius: radius(md); }
+}

@@ -1,0 +1,27 @@
+// components/_badge.scss: badge and chip
+@use "../abstracts" as *;
+
+.badge {
+  display: inline-block;
+  padding: space(1) 10px;
+  background: cv(soft);
+  color: cv(primary);
+  border-radius: radius(pill);
+  @include text-style(12, 16, 500);
+  &--accent { background: cv(accent); color: token(text); }
+}
+
+.chip {
+  display: inline-block;
+  padding: space(2) space(4);
+  border: 1px solid cv(border);
+  border-radius: radius(pill);
+  background: cv(surface);
+  color: cv(text);
+  @include text-style(14, 20, 500);
+  text-decoration: none;
+  @include transition(background-color, color, border-color);
+
+  &:hover { border-color: cv(primary); color: cv(primary); }
+  &[aria-current="page"], &[aria-current="true"] { background: cv(primary); border-color: cv(primary); color: #fff; }
+}

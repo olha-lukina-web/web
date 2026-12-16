@@ -1,0 +1,27 @@
+// components/_like.scss: like button (optimistic UI) and likes counter on cards
+@use "../abstracts" as *;
+
+.like { @include flex(column, flex-start, flex-start, space(2)); margin-top: space(3); }
+
+.like-button {
+  @include flex(row, flex-start, center, space(2));
+  min-height: 44px;
+  padding-inline: space(4);
+  background: cv(surface);
+  color: cv(text);
+  border: 1px solid cv(field-border);
+  border-radius: radius(sm);
+  cursor: pointer;
+  @include text-style(14, 20, 600);
+  @include transition(background-color, border-color, color);
+
+  &:hover { border-color: cv(primary); color: cv(primary); }
+  &:focus-visible { @include focus-ring; }
+  &[aria-pressed="true"] { background: cv(soft); border-color: cv(primary); color: cv(primary); }
+  &__icon { font-size: 1.125rem; }
+  &__count { padding-left: space(2); border-left: 1px solid cv(border); }
+}
+
+.like-message { color: cv(error); @include text-style(14, 20, 500); &:empty { display: none; } }
+
+.course-card__likes { margin-left: auto; color: cv(muted); }

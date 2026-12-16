@@ -1,0 +1,21 @@
+// layout/_grid.scss: custom grid system built from the container/row/col mixins
+@use "sass:map";
+@use "../abstracts" as *;
+
+.container { @include container; }
+
+.row {
+  @include row(map.get($gutters, base));
+  @include respond(lg) { @include row-gutter(map.get($gutters, lg)); }
+}
+
+// Mobile: 4 columns
+@for $i from 1 through $columns-mobile {
+  .col-#{$i} { @include col($i, $columns-mobile); }
+}
+// Tablet and desktop: 12 columns
+@each $name in (md, lg) {
+  @for $i from 1 through $columns-desktop {
+    .col-#{$name}-#{$i} { @include respond($name) { @include col($i, $columns-desktop); } }
+  }
+}

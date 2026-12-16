@@ -1,0 +1,9 @@
+// themes/_default.scss: light theme (from Figma) published as CSS custom properties
+@use "sass:map";
+@use "../abstracts" as *;
+
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+}

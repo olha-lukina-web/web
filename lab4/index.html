@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('src/partials/head', { title: 'Learn IT skills online', description: 'Practical online IT courses in web development, data science, DevOps and design.' }) %>
+</head>
+<body class="page page--home" data-page="home">
+  <%- include('src/partials/header', { current: 'home' }) %>
+
+  <main id="main" class="page__main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <p class="hero__tag">New courses every month</p>
+        <h1 class="hero__title" id="hero-title">Learn IT skills that get you hired</h1>
+        <p class="hero__text">Practical online courses in web development, data, DevOps and design, taught by working engineers.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="courses.html#/list">Browse courses</a>
+          <a class="button button--secondary" href="courses.html#/item/1">See a sample course</a>
+        </div>
+      </div>
+      <figure class="hero__media">
+        <%- include('src/partials/picture', {
+          name: 'hero', widths: [480, 960, 1440], width: 960, height: 640,
+          alt: 'Illustration of the Skillforge learning platform', sizes: '(min-width: 1280px) 520px, 100vw',
+          cls: 'hero__picture', lazy: false
+        }) %>
+      </figure>
+    </section>
+
+    <section class="stats" aria-labelledby="stats-title">
+      <h2 class="stats__title visually-hidden" id="stats-title">Skillforge in numbers</h2>
+      <div id="stats-slot"></div>
+    </section>
+
+    <section class="categories" aria-labelledby="categories-title">
+      <h2 class="section-title" id="categories-title">Browse by category</h2>
+      <div id="categories-slot"></div>
+    </section>
+
+    <section class="popular" aria-labelledby="popular-title">
+      <header class="popular__header">
+        <h2 class="section-title" id="popular-title">Popular courses</h2>
+        <a class="popular__all" href="courses.html#/list">View all courses</a>
+      </header>
+      <div id="popular-slot"></div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <h2 class="cta__title" id="cta-title">Start learning today</h2>
+      <p class="cta__text">Pick a course and enroll in under two minutes.</p>
+      <a class="button button--accent" href="enrollment.html">Enroll now</a>
+    </section>
+
+    <aside class="newsletter" aria-labelledby="newsletter-title">
+      <h2 class="newsletter__title" id="newsletter-title">Get new course alerts</h2>
+      <form class="newsletter__form" action="index.html" method="get">
+        <label class="form__label" for="newsletter-email">Email address</label>
+        <input class="form__input" id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required />
+        <button class="button button--primary" type="submit">Subscribe</button>
+      </form>
+    </aside>
+  </main>
+
+  <%- include('src/partials/footer') %>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

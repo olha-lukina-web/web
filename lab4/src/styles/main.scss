@@ -1,0 +1,34 @@
+// main.scss: entry point of the SCSS 7-1 architecture
+// 1. vendors  2. themes  3. base  4. layout  5. components  6. pages  7. utilities / print
+@use "vendors/normalize";
+
+@use "themes/default";
+@use "themes/dark";
+
+@use "base/reset";
+@use "base/typography";
+@use "base/animations";
+
+@use "layout/grid";
+@use "layout/header";
+@use "layout/footer";
+@use "layout/page";
+
+@use "components/button";
+@use "components/form";
+@use "components/card";
+@use "components/badge";
+@use "components/table";
+@use "components/pagination";
+@use "components/review";
+@use "components/enroll-card";
+@use "components/states";
+@use "components/like";
+
+@use "pages/home";
+@use "pages/courses";
+@use "pages/course";
+@use "pages/enrollment";
+
+@use "base/utilities";
+@use "base/print";

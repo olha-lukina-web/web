@@ -1,0 +1,24 @@
+<%
+  const links = [
+    { key: 'home', href: 'index.html', label: 'Home' },
+    { key: 'courses', href: 'courses.html', label: 'Courses' },
+    { key: 'course', href: 'courses.html#/item/1', label: 'Course details' },
+    { key: 'enrollment', href: 'enrollment.html', label: 'Enrollment' }
+  ];
+%>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__logo" href="index.html" aria-label="<%= site.name %> home page"><%= site.name %></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <% links.forEach(function (link) { %>
+        <li class="site-nav__item">
+          <a class="site-nav__link" data-nav="<%= link.key %>" href="<%= link.href %>"<% if (current === link.key) { %> aria-current="page"<% } %>><%= link.label %></a>
+        </li>
+        <% }); %>
+      </ul>
+    </nav>
+    <a class="button button--primary site-header__cta u-hidden-below-md" href="enrollment.html">Enroll now</a>
+  </div>
+</header>

@@ -1,0 +1,14 @@
+// components/_review.scss
+@use "../abstracts" as *;
+
+.review {
+  @include surface(sm);
+  display: grid;
+  gap: space(2);
+  padding: space(4);
+
+  &__header { @include flex(row, flex-start, center, space(3)); flex-wrap: wrap; }
+  &__author { @include text-style(14, 20, 600); }
+  &__rating, &__date { @include text-style(14, 20); color: cv(muted); }
+  &__text { color: cv(text); }
+}
